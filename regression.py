@@ -2,7 +2,6 @@ import pandas as pd
 import numpy as np
 df = pd.read_csv("hf://datasets/VarunKumarGupta2003/Car-Price-Dataset/car_sales_data.csv")
 print(df.isna().sum())
-price = pd.DataFrame(data)
 y = df["Price"]
 x=df.drop(["Price","Make","Transmission","Fuel Type","Model"],axis=1)
 from sklearn.model_selection import train_test_split
@@ -51,6 +50,6 @@ plt.legend()
 plt.grid(True)
 
 plt.tight_layout()
-plt.savefig("plot.png")
+plt.savefig("regression.png")
 plt.close()
 
