@@ -2,9 +2,6 @@ import pandas as pd
 import numpy as np
 df = pd.read_csv("hf://datasets/VarunKumarGupta2003/Car-Price-Dataset/car_sales_data.csv")
 print(df.isna().sum())
-data = {
-    "Price":df["Price"]
-}
 price = pd.DataFrame(data)
 y = df["Price"]
 x=df.drop(["Price","Make","Transmission","Fuel Type","Model"],axis=1)
@@ -26,11 +23,11 @@ from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 x_train=scaler.fit_transform(x_train)
 print(x_train)
-x_test = scaler.fit_transform(x_test)
+x_test = scaler.transform(x_test)
 modelk.fit(x_train,y_train)
 y_pred_knn=modelk.predict(x_test)
 import matplotlib.pyplot as plt
-plt.figure(figsize=(12, 5))
+plt.figure(figsize=(14, 6))
 
 # Subplot 1: LinearRegression
 plt.subplot(1, 2, 1)
